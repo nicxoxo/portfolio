@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portfolio de Nicolás Merayo</title>
-<meta name="claude:search" content="Portfolio personal de Nicolás Merayo, estudiante de matemática computacional y datos, con aspecto de interfaz de terminal (TUI), al estilo de Turbo Vision y Norton Commander. Se navega con teclado, ratón o una línea de comandos entre inicio, proyectos, trayectoria, habilidades y contacto, y se leen dentro los informes completos de los proyectos de datos. Un diálogo inicial permite elegir catalán, castellano o inglés. Fondo de azulejos al estilo de Talavera, ventanas azules con doble borde, barras grises y una escena animada hecha con caracteres: una fuente con Atlas sosteniendo el globo y tritones que lanzan agua con sus cuernos, ante un palacio con cúpula.">
+<meta name="claude:search" content="Portfolio personal de Nicolás Merayo, estudiante de matemática computacional y datos, con aspecto de interfaz de terminal (TUI), al estilo de Turbo Vision y Norton Commander. Se navega con teclado, ratón o una línea de comandos entre inicio, proyectos, trayectoria, habilidades, películas y contacto, y se leen dentro los informes completos de los proyectos de datos. Un diálogo inicial permite elegir catalán, castellano o inglés. Fondo de azulejos al estilo de Talavera, ventanas azules con doble borde, barras grises y una escena animada hecha con caracteres: una fuente con Atlas sosteniendo el globo y tritones que lanzan agua con sus cuernos, ante un palacio con cúpula.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--desk:#0d7c85;--dot:#0a656d;--win:#14248a;--ink:#f1f3ff;--soft:#b9c3f5;--hi:#ffe45c;--bar:#d6d8d3;--barink:#15161a;--key:#ae1019;--sel:#5fe0e6;--selink:#07122e;--sea:#6f8cf5;--red:#ff6b60;--sky:#1f4cc4;--sun:#ffe45c;--grass:#1c7a44;--blade:#56c274;--wall:#f3e6c8;--cloth:#f6f7ff;--roof:#d9483b;--aqua:#5fe0e6;--lead:#50659c;--stone:#cbb78e;--bronze:#b06f3c;--globe:#4d8a80;--pool:#173596}
@@ -29,7 +29,7 @@ nav a[aria-current]{background:var(--sel);color:var(--selink)}nav a[aria-current
 nav a:focus-visible{outline-color:var(--barink)}
 </style>
 <nav aria-label="Secciones">
-<a href="#inicio"><b>1</b> <span data-t="inicio">Inicio</span></a><a href="#proyectos"><b>2</b> <span data-t="proyectos">Proyectos</span></a><a href="#trayectoria"><b>3</b> <span data-t="trayectoria">Trayectoria</span></a><a href="#habilidades"><b>4</b> <span data-t="habilidades">Habilidades</span></a><a href="#contacto"><b>5</b> <span data-t="contacto">Contacto</span></a>
+<a href="#inicio"><b>1</b> <span data-t="inicio">Inicio</span></a><a href="#proyectos"><b>2</b> <span data-t="proyectos">Proyectos</span></a><a href="#trayectoria"><b>3</b> <span data-t="trayectoria">Trayectoria</span></a><a href="#habilidades"><b>4</b> <span data-t="habilidades">Habilidades</span></a><a href="#peliculas"><b>5</b> <span data-t="peliculas">Películas</span></a><a href="#contacto"><b>6</b> <span data-t="contacto">Contacto</span></a>
 </nav><div id="cenefa" aria-hidden="true"></div>
 
 <style>
@@ -114,6 +114,17 @@ main:focus{outline:0}.read{display:inline-block;margin-top:18px;text-decoration:
 .btn{background:var(--bar);color:var(--barink);padding:0 16px;line-height:44px;box-shadow:5px 5px 0 #0007}.btn:active{transform:translate(4px,4px);box-shadow:none}
 @media(max-width:480px){.row{grid-template-columns:minmax(0,1fr) auto}.row .soft{grid-column:1/-1}}
 </style>
+<style>
+#cine{margin:14px 0 18px;border:1px solid var(--soft)}
+.f{display:grid;grid-template-columns:12ch minmax(0,1fr) 6ch 12ch 5ch;gap:0 2ch;padding:0 14px;line-height:44px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.f>span:nth-child(2){overflow:hidden;text-overflow:ellipsis}.f>span:nth-child(3),.f>span:nth-child(5){text-align:right}
+.f>.bar{color:var(--hi);letter-spacing:0}.f>.bar u{text-decoration:none;color:var(--soft);opacity:.6}
+.f.cab{color:var(--soft);line-height:34px;border-bottom:1px solid var(--soft)}
+a.f:hover{color:var(--hi)}a.f[aria-current],a.f[aria-current] .bar,a.f[aria-current] .bar u{background:var(--sel);color:var(--selink)}
+@media(max-width:760px){.f{grid-template-columns:minmax(0,1fr) auto;line-height:26px;padding:9px 14px;gap:0 12px}.f.cab{display:none}.f>span:nth-child(1){order:3}.f>span:nth-child(2){grid-column:1/-1;font-weight:600}.f>span:nth-child(3){display:none}.f>.bar{order:4}.f>span:nth-child(5){display:none}}
+</style>
+<section id="v-peliculas" hidden><div class="win" style="align-self:start"><h2 data-t="h_pel">películas</h2><p><span class="hi">$</span> letterboxd --user elnicxo --last 4</p><div id="cine" aria-live="polite"></div><p class="soft" id="cinepie"></p><p style="margin-top:10px"><a data-t="diario" href="https://letterboxd.com/elnicxo/">► Mi Letterboxd</a></p></div></section>
+
 <section id="v-contacto" hidden><div class="win" style="align-self:start"><h2 data-t="h_con">contacto</h2><h3 data-t="hablamos" style="font-size:32px;line-height:1.15">¿Hablamos?</h3><p data-t="con" style="margin:12px 0 18px;max-width:62ch">Escríbeme por correo o LinkedIn. El código de los proyectos de datos está en GitHub.</p><div id="mail"></div></div></section>
 </main>
 
@@ -137,7 +148,7 @@ footer{display:flex;align-items:center;gap:4px 22px;overflow-x:auto;background:v
 <dialog id="lang" class="win" aria-label="Idioma / Language"><h2>Idioma / Language</h2><button type="button" data-l="ca" lang="ca"><b>1</b> Català</button><button type="button" data-l="es" lang="es"><b>2</b> Castellano</button><button type="button" data-l="en" lang="en"><b>3</b> English</button></dialog>
 <form id="cmd" autocomplete="off"><div id="out" class="win" role="status" hidden><h2 id="outt"></h2><button type="button" id="x" aria-label="Cerrar">[×]</button><pre id="outp"></pre></div>
 <label for="in" class="hi">nicolas@web:~$</label><input id="in" spellcheck="false" autocapitalize="off" placeholder="escribe ayuda" aria-label="Línea de comandos"></form>
-<footer><span id="pct" hidden></span><span class="k"><b>1-5</b> <span data-t="f_sec">Sección</span></span><span class="k"><b>j k</b> <span data-t="f_mov">Mover</span></span><span class="k"><b>:</b> <span data-t="f_com">Comando</span></span><button id="help" style="padding:0;line-height:32px"><b>?</b> <span data-t="f_ayu">Ayuda</span></button><button id="theme" style="padding:0;line-height:32px"><b>t</b> <span data-t="f_tem">Tema</span></button><button id="langb" style="padding:0;line-height:32px"><b>i</b> <span data-t="f_idi">Idioma</span></button></footer>
+<footer><span id="pct" hidden></span><span class="k"><b>1-6</b> <span data-t="f_sec">Sección</span></span><span class="k"><b>j k</b> <span data-t="f_mov">Mover</span></span><span class="k"><b>:</b> <span data-t="f_com">Comando</span></span><button id="help" style="padding:0;line-height:32px"><b>?</b> <span data-t="f_ayu">Ayuda</span></button><button id="theme" style="padding:0;line-height:32px"><b>t</b> <span data-t="f_tem">Tema</span></button><button id="langb" style="padding:0;line-height:32px"><b>i</b> <span data-t="f_idi">Idioma</span></button></footer>
 
 <script>{
 /* ===== Tus datos: edita solo esto =====
@@ -185,10 +196,11 @@ en:{programming:PRG,libraries:LIB,statistics_and_ml:['k-NN and k-Means','PCA','P
 const MAIL=[[{es:'Correo',ca:'Correu',en:'Email'},'nicolas.merayo@autonoma.cat','mailto:'],[{es:'Web',ca:'Web',en:'Website'},'nicolasmerayo.dev'],['LinkedIn','linkedin.com/in/nicxo'],['GitHub','github.com/nicxoxo'],['GitHub UAB','github.com/NIU1752648']];
 /* Textos de la interfaz */
 const TX={
-es:{inicio:'Inicio',proyectos:'Proyectos',trayectoria:'Trayectoria',habilidades:'Habilidades',contacto:'Contacto',sub:'Matemáticas, datos y producto',h_yo:'sobre_mi.md',yo:'Estudio Matemática Computacional y Analítica de Datos en la Universitat Autònoma de Barcelona y, fuera de clase, construyo productos. Ahora codesarrollo la plataforma de pedidos de Nori Shop, un negocio real de comida para llevar.',vivo:'Vivo en Sabadell.',h_ir:'ir_a',ver:'► Ver los proyectos',escribir:'► Escribirme',h_pro:'proyectos/',h_con:'contacto',hablamos:'¿Hablamos?',con:'Escríbeme por correo o LinkedIn. El código de los proyectos de datos está en GitHub.',volver:'◄ Volver',copiarmd:'Copiar Markdown',indice:'Índice',f_sec:'Sección',f_mov:'Mover',f_com:'Comando',f_ayu:'Ayuda',f_tem:'Tema',f_idi:'Idioma',
+es:{inicio:'Inicio',proyectos:'Proyectos',trayectoria:'Trayectoria',habilidades:'Habilidades',contacto:'Contacto',peliculas:'Películas',h_pel:'películas/',diario:'► Mi Letterboxd',cols:['vista','título','año','nota',''],alDia:'Actualizado: ',nopelis:'No se han podido cargar las películas. Están todas en mi Letterboxd.',estr:n=>n+' de 5 estrellas',sub:'Matemáticas, datos y producto',h_yo:'sobre_mi.md',yo:'Estudio Matemática Computacional y Analítica de Datos en la Universitat Autònoma de Barcelona y, fuera de clase, construyo productos. Ahora codesarrollo la plataforma de pedidos de Nori Shop, un negocio real de comida para llevar.',vivo:'Vivo en Sabadell.',h_ir:'ir_a',ver:'► Ver los proyectos',escribir:'► Escribirme',h_pro:'proyectos/',h_con:'contacto',hablamos:'¿Hablamos?',con:'Escríbeme por correo o LinkedIn. El código de los proyectos de datos está en GitHub.',volver:'◄ Volver',copiarmd:'Copiar Markdown',indice:'Índice',f_sec:'Sección',f_mov:'Mover',f_com:'Comando',f_ayu:'Ayuda',f_tem:'Tema',f_idi:'Idioma',
  ph:'escribe ayuda',cli:'Línea de comandos',secs:'Secciones',cerrar:'Cerrar',h_esc:'fuente.txt',casa:'Una fuente con Atlas y cuatro tritones ante un palacio con cúpula',copiar:'Copiar',copiado:'Copiado',nocopia:'Cópialo a mano',leer:'Leer el informe',codigo:'Código',orig:'Original',infor:'Informe original',nota:'En catalán, como el original',carga:'Cargando el informe…',falla:'No se ha podido cargar el informe. Puedes abrir el <a>original</a>.',ayuda:'ayuda',prueba:'Prueba: abrir ',noproy:'No hay ningún proyecto «%». Escribe ls para verlos.',falta:'Falta el nombre. Prueba: abrir ',infs:'Informes disponibles: ',temas:'Temas disponibles: ',nocd:'cd: no existe «%»',nocmd:'«%» no es un comando. Escribe ayuda para ver la lista.',who:'Nicolás Merayo. Estudio Matemática Computacional y Analítica de Datos en la UAB.',sudo:'Aquí no hace falta: ya puedes verlo todo.',
- cmds:['inicio','proyectos','trayectoria','habilidades','contacto','ayuda','ls','whoami','idioma','limpiar'],abrir:'abrir',lee:'leer',tema:'tema',
- help:`inicio, proyectos, trayectoria, habilidades, contacto
+ cmds:['inicio','proyectos','trayectoria','habilidades','películas','contacto','ayuda','ls','whoami','idioma','limpiar'],abrir:'abrir',lee:'leer',tema:'tema',
+ help:`inicio, proyectos, trayectoria, habilidades,
+películas, contacto
               ir a esa sección
 ls            lista los proyectos
 abrir nori    abre un proyecto
@@ -198,16 +210,17 @@ idioma en     ca, es o en
 whoami        quién soy
 limpiar       cierra esta ventana
 
-Teclado: 1-5 o ← → cambia de sección, j k o ↑ ↓ mueve,
+Teclado: 1-6 o ← → cambia de sección, j k o ↑ ↓ mueve,
 : abre la línea de comandos, t cambia el tema,
 i cambia el idioma, Esc cierra.
 En un informe: j k desplaza, g G va al principio o al final,
 q vuelve a los proyectos.
 Tab completa y ↑ recupera lo último que escribiste.`},
-ca:{inicio:'Inici',proyectos:'Projectes',trayectoria:'Trajectòria',habilidades:'Habilitats',contacto:'Contacte',sub:'Matemàtiques, dades i producte',h_yo:'sobre_mi.md',yo:'Estudio Matemàtica Computacional i Analítica de Dades a la Universitat Autònoma de Barcelona i, fora de classe, construeixo productes. Ara codesenvolupo la plataforma de comandes de Nori Shop, un negoci real de menjar per emportar.',vivo:'Visc a Sabadell.',h_ir:'ves_a',ver:'► Veure els projectes',escribir:'► Escriure’m',h_pro:'projectes/',h_con:'contacte',hablamos:'En parlem?',con:'Escriu-me per correu o LinkedIn. El codi dels projectes de dades és a GitHub.',volver:'◄ Tornar',copiarmd:'Copiar Markdown',indice:'Índex',f_sec:'Secció',f_mov:'Moure',f_com:'Ordre',f_ayu:'Ajuda',f_tem:'Tema',f_idi:'Idioma',
+ca:{inicio:'Inici',proyectos:'Projectes',trayectoria:'Trajectòria',habilidades:'Habilitats',contacto:'Contacte',peliculas:'Pel·lícules',h_pel:'pel·lícules/',diario:'► El meu Letterboxd',cols:['vista','títol','any','nota',''],alDia:'Actualitzat: ',nopelis:'No s’han pogut carregar les pel·lícules. Són totes al meu Letterboxd.',estr:n=>n+' de 5 estrelles',sub:'Matemàtiques, dades i producte',h_yo:'sobre_mi.md',yo:'Estudio Matemàtica Computacional i Analítica de Dades a la Universitat Autònoma de Barcelona i, fora de classe, construeixo productes. Ara codesenvolupo la plataforma de comandes de Nori Shop, un negoci real de menjar per emportar.',vivo:'Visc a Sabadell.',h_ir:'ves_a',ver:'► Veure els projectes',escribir:'► Escriure’m',h_pro:'projectes/',h_con:'contacte',hablamos:'En parlem?',con:'Escriu-me per correu o LinkedIn. El codi dels projectes de dades és a GitHub.',volver:'◄ Tornar',copiarmd:'Copiar Markdown',indice:'Índex',f_sec:'Secció',f_mov:'Moure',f_com:'Ordre',f_ayu:'Ajuda',f_tem:'Tema',f_idi:'Idioma',
  ph:'escriu ajuda',cli:'Línia d’ordres',secs:'Seccions',cerrar:'Tancar',h_esc:'font.txt',casa:'Una font amb Atles i quatre tritons davant d’un palau amb cúpula',copiar:'Copiar',copiado:'Copiat',nocopia:'Copia-ho a mà',leer:'Llegir l’informe',codigo:'Codi',orig:'Original',infor:'Informe original',nota:'',carga:'Carregant l’informe…',falla:'No s’ha pogut carregar l’informe. Pots obrir l’<a>original</a>.',ayuda:'ajuda',prueba:'Prova: obrir ',noproy:'No hi ha cap projecte «%». Escriu ls per veure’ls.',falta:'Falta el nom. Prova: obrir ',infs:'Informes disponibles: ',temas:'Temes disponibles: ',nocd:'cd: no existeix «%»',nocmd:'«%» no és una ordre. Escriu ajuda per veure la llista.',who:'Nicolás Merayo. Estudio Matemàtica Computacional i Analítica de Dades a la UAB.',sudo:'Aquí no cal: ja ho pots veure tot.',
- cmds:['inici','projectes','trajectòria','habilitats','contacte','ajuda','ls','whoami','idioma','netejar'],abrir:'obrir',lee:'llegir',tema:'tema',
- help:`inici, projectes, trajectòria, habilitats, contacte
+ cmds:['inici','projectes','trajectòria','habilitats','pel·lícules','contacte','ajuda','ls','whoami','idioma','netejar'],abrir:'obrir',lee:'llegir',tema:'tema',
+ help:`inici, projectes, trajectòria, habilitats,
+pel·lícules, contacte
               ves a aquesta secció
 ls            llista els projectes
 obrir nori    obre un projecte
@@ -217,16 +230,17 @@ idioma en     ca, es o en
 whoami        qui soc
 netejar       tanca aquesta finestra
 
-Teclat: 1-5 o ← → canvia de secció, j k o ↑ ↓ mou,
+Teclat: 1-6 o ← → canvia de secció, j k o ↑ ↓ mou,
 : obre la línia d’ordres, t canvia el tema,
 i canvia l’idioma, Esc tanca.
 En un informe: j k desplaça, g G va al principi o al final,
 q torna als projectes.
 Tab completa i ↑ recupera l’últim que has escrit.`},
-en:{inicio:'Home',proyectos:'Projects',trayectoria:'Experience',habilidades:'Skills',contacto:'Contact',sub:'Maths, data and product',h_yo:'about_me.md',yo:'I study Computational Mathematics and Data Analytics at Universitat Autònoma de Barcelona, and I build products outside class. Right now I am co-developing the ordering platform for Nori Shop, a real takeaway business.',vivo:'I live in Sabadell, Spain.',h_ir:'go_to',ver:'► See the projects',escribir:'► Write to me',h_pro:'projects/',h_con:'contact',hablamos:'Shall we talk?',con:'Write to me by email or LinkedIn. The code for the data projects is on GitHub.',volver:'◄ Back',copiarmd:'Copy Markdown',indice:'Contents',f_sec:'Section',f_mov:'Move',f_com:'Command',f_ayu:'Help',f_tem:'Theme',f_idi:'Language',
+en:{inicio:'Home',proyectos:'Projects',trayectoria:'Experience',habilidades:'Skills',contacto:'Contact',peliculas:'Films',h_pel:'films/',diario:'► My Letterboxd',cols:['watched','title','year','rating',''],alDia:'Updated: ',nopelis:'The films could not be loaded. They are all on my Letterboxd.',estr:n=>n+' out of 5 stars',sub:'Maths, data and product',h_yo:'about_me.md',yo:'I study Computational Mathematics and Data Analytics at Universitat Autònoma de Barcelona, and I build products outside class. Right now I am co-developing the ordering platform for Nori Shop, a real takeaway business.',vivo:'I live in Sabadell, Spain.',h_ir:'go_to',ver:'► See the projects',escribir:'► Write to me',h_pro:'projects/',h_con:'contact',hablamos:'Shall we talk?',con:'Write to me by email or LinkedIn. The code for the data projects is on GitHub.',volver:'◄ Back',copiarmd:'Copy Markdown',indice:'Contents',f_sec:'Section',f_mov:'Move',f_com:'Command',f_ayu:'Help',f_tem:'Theme',f_idi:'Language',
  ph:'type help',cli:'Command line',secs:'Sections',cerrar:'Close',h_esc:'fountain.txt',casa:'A fountain with Atlas and four tritons in front of a domed palace',copiar:'Copy',copiado:'Copied',nocopia:'Copy it by hand',leer:'Read the report',codigo:'Code',orig:'Original',infor:'Original report',nota:'In Catalan, as in the original',carga:'Loading the report…',falla:'The report could not be loaded. You can open the <a>original</a>.',ayuda:'help',prueba:'Try: open ',noproy:'There is no project “%”. Type ls to see them.',falta:'The name is missing. Try: open ',infs:'Reports available: ',temas:'Themes available: ',nocd:'cd: “%” does not exist',nocmd:'“%” is not a command. Type help to see the list.',who:'Nicolás Merayo. I study Computational Mathematics and Data Analytics at UAB.',sudo:'No need for that here: you can already see everything.',
- cmds:['home','projects','experience','skills','contact','help','ls','whoami','language','clear'],abrir:'open',lee:'read',tema:'theme',
- help:`home, projects, experience, skills, contact
+ cmds:['home','projects','experience','skills','films','contact','help','ls','whoami','language','clear'],abrir:'open',lee:'read',tema:'theme',
+ help:`home, projects, experience, skills,
+films, contact
               go to that section
 ls            list the projects
 open nori     open a project
@@ -236,7 +250,7 @@ language es   ca, es or en
 whoami        who I am
 clear         close this window
 
-Keyboard: 1-5 or ← → changes section, j k or ↑ ↓ moves,
+Keyboard: 1-6 or ← → changes section, j k or ↑ ↓ moves,
 : opens the command line, t changes the theme,
 i changes the language, Esc closes.
 In a report: j k scrolls, g G goes to the top or the end,
@@ -244,7 +258,7 @@ q returns to the projects.
 Tab completes and ↑ brings back what you typed.`}};
 /* ===== Fin de los datos ===== */
 
-const $=i=>document.getElementById(i),V=['inicio','proyectos','trayectoria','habilidades','contacto'],T=['turbo','noche','papel'];
+const $=i=>document.getElementById(i),V=['inicio','proyectos','trayectoria','habilidades','peliculas','contacto'],T=['turbo','noche','papel'];
 const root=document.documentElement;const inp=$('in');let lang='es',baked=null,doc=null,cur='inicio',sel=0,col={},theme='turbo';
 
 const tr=k=>TX[lang][k],mdf=p=>p.md[lang]||p.md.ca;
@@ -253,7 +267,18 @@ function build(){root.lang=lang;baked=null;document.querySelectorAll('[data-t]')
  $('list').innerHTML=PROJ.map((p,i)=>`<button data-i="${i}"><span>${p[lang].t}</span><span>${p[lang].k}</span></button>`).join('');
  $('log').innerHTML=JOBS[lang].map(j=>`<li><span>●</span><div><p class="hi">${j[0]}</p><h3>${j[1]}</h3><p class="soft">${j[2]}</p><p>${j[3]}</p></div></li>`).join('');
  $('skills').innerHTML=Object.entries(SKILLS[lang]).map(([k,v])=>`<div class="win"><h2>${k}</h2><ul>${v.map(s=>`<li>${s}</li>`).join('')}</ul></div>`).join('');
+ cine();
  $('mail').innerHTML=MAIL.map(m=>`<div class="row"><span class="soft">${m[0][lang]||m[0]}</span><span><a href="${m[2]||'https://'}${m[1]}">${m[1]}</a></span><button class="btn" data-c="${m[1]}">${tr('copiar')}</button></div>`).join('')}
+/* Películas: se cargan de peliculas.json, que una tarea de GitHub actualiza desde el RSS de Letterboxd */
+let pelis=null,fsel=0;
+const marca=()=>document.querySelectorAll('a.f').forEach((a,i)=>i===fsel?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+async function cine(){const box=$('cine'),pie=$('cinepie');
+ try{pelis??=await fetch('peliculas.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()})}catch{box.textContent=tr('nopelis');pie.textContent='';return}
+ const dia=d=>{const f=new Date(d+'T12:00');return isNaN(f)?'':f.toLocaleDateString(lang==='en'?'en-GB':lang,{day:'2-digit',month:'2-digit',year:'numeric'})},
+  fila=(tag,c)=>{const e=document.createElement(tag);e.className='f';for(const t of c){const x=document.createElement('span');x.append(t);e.append(x)}return e};
+ const cab=fila('div',tr('cols'));cab.classList.add('cab');box.replaceChildren(cab,...pelis.peliculas.map((p,i)=>{const n=Number(p.nota)||0,k=Math.round(n*2),a=fila('a',[dia(p.fecha),String(p.titulo),String(p.anio??''),'█'.repeat(k),n?n.toLocaleString(lang,{minimumFractionDigits:1}):'–']),b=a.children[3],u=document.createElement('u');
+  u.textContent='░'.repeat(10-k);b.append(u);b.className='bar';b.setAttribute('role','img');b.setAttribute('aria-label',n?tr('estr')(n.toLocaleString(lang)):'–');if(String(p.url).startsWith('https://letterboxd.com/'))a.href=p.url;a.onmouseenter=a.onfocus=()=>{fsel=i;marca()};return a}));
+ pie.textContent=tr('alDia')+dia(pelis.actualizado);marca()}
 function setLang(l){lang=l;try{localStorage.setItem('idioma',l)}catch{}build();pick(sel);show()}
 const askLang=()=>{const d=$('lang');if(!d.open)d.showModal();d.querySelector(`[data-l=${lang}]`).focus()};
 $('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('lang').close();setLang(b.dataset.l)}});
@@ -314,7 +339,7 @@ $('mdcopy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.wri
 $('main').addEventListener('scroll',track,{passive:true});
 const help=()=>say(tr('ayuda'),tr('help'));
 /* Las órdenes se aceptan en los tres idiomas */
-const ALIAS={inici:'inicio',home:'inicio',projectes:'proyectos',projects:'proyectos',trajectòria:'trayectoria',trajectoria:'trayectoria',experience:'trayectoria',habilitats:'habilidades',skills:'habilidades',contacte:'contacto',contact:'contacto',ajuda:'ayuda',help:'ayuda','?':'ayuda',obrir:'abrir',open:'abrir',cat:'abrir',llegir:'leer',read:'leer',less:'leer',more:'leer',theme:'tema',netejar:'limpiar',clear:'limpiar',exit:'limpiar',q:'limpiar',':q':'limpiar',lang:'idioma',language:'idioma'};
+const ALIAS={películas:'peliculas',pelis:'peliculas','pel·lícules':'peliculas',pellicules:'peliculas',pelicules:'peliculas',films:'peliculas',movies:'peliculas',cine:'peliculas',cinema:'peliculas',inici:'inicio',home:'inicio',projectes:'proyectos',projects:'proyectos',trajectòria:'trayectoria',trajectoria:'trayectoria',experience:'trayectoria',habilitats:'habilidades',skills:'habilidades',contacte:'contacto',contact:'contacto',ajuda:'ayuda',help:'ayuda','?':'ayuda',obrir:'abrir',open:'abrir',cat:'abrir',llegir:'leer',read:'leer',less:'leer',more:'leer',theme:'tema',netejar:'limpiar',clear:'limpiar',exit:'limpiar',q:'limpiar',':q':'limpiar',lang:'idioma',language:'idioma'};
 const LANGS={ca:'ca',català:'ca',catala:'ca',catalán:'ca',catalan:'ca',es:'es',castellano:'es',castellà:'es',español:'es',spanish:'es',en:'en',english:'en',inglés:'en',ingles:'en',anglès:'en'};
 function run(s){const[c0,...r]=s.trim().toLowerCase().split(/\s+/),c=ALIAS[c0]||c0,a=r.join(' ').replace(/\/$/,''),err=(k,x='')=>say('error',tr(k).replace('%',x));if(!c)return;
  const find=q=>PROJ.findIndex(p=>p.id===q||['ca','es','en'].some(l=>p[l].t.toLowerCase()===q));
@@ -338,14 +363,14 @@ inp.addEventListener('keydown',e=>{
  if(e.key==='Tab'&&!e.shiftKey&&inp.value){const all=[...tr('cmds'),...T.map(t=>tr('tema')+' '+t),...PROJ.map(p=>tr('abrir')+' '+p.id),...PROJ.filter(p=>p.md).map(p=>tr('lee')+' '+p.id)],m=all.find(x=>x.startsWith(inp.value.toLowerCase())&&x!==inp.value);if(m){e.preventDefault();inp.value=m}}
  if(e.key==='Escape'){close();inp.blur();$('main').focus()}});
 addEventListener('keydown',e=>{if($('lang').open||e.target===inp||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,n=V.indexOf(cur);
- const mv=d=>{if(cur==='proyectos'&&!doc)pick(sel+d);else $('main').scrollBy(0,d*60)};
+ const mv=d=>{if(cur==='proyectos'&&!doc)pick(sel+d);else if(cur==='peliculas'&&pelis){const A=document.querySelectorAll('a.f');fsel=(fsel+d+A.length)%A.length;A[fsel].focus()}else $('main').scrollBy(0,d*60)};
  if(doc&&(k==='q'||(k==='Escape'&&$('out').hidden)))go('proyectos');
  else if(doc&&k==='g')$('main').scrollTop=0;
  else if(doc&&k==='G')$('main').scrollTop=1e9;
  else if(k===' '||k==='PageDown'||k==='PageUp')return;
- else if(k>='1'&&k<='5'&&k.length===1)go(V[k-1]);
- else if(k==='ArrowRight'||k==='l')go(V[(n+1)%5]);
- else if(k==='ArrowLeft'||k==='h')go(V[(n+4)%5]);
+ else if(k>='1'&&k<='6'&&k.length===1)go(V[k-1]);
+ else if(k==='ArrowRight'||k==='l')go(V[(n+1)%V.length]);
+ else if(k==='ArrowLeft'||k==='h')go(V[(n+V.length-1)%V.length]);
  else if(k==='j'||k==='ArrowDown')mv(1);
  else if(k==='k'||k==='ArrowUp')mv(-1);
  else if(k===':'||k==='/')inp.focus();

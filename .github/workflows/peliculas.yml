@@ -1,0 +1,20 @@
+name: Actualizar películas
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  letterboxd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/peliculas.py
+      - name: Guardar si hay cambios
+        run: |
+          git diff --quiet peliculas.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualiza las películas de Letterboxd" peliculas.json
+          git push

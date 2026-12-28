@@ -1,0 +1,10 @@
+{
+  "usuario": "elnicxo",
+  "actualizado": "2026-12-28",
+  "peliculas": [
+    {"titulo": "The Long Walk", "anio": 2025, "nota": 3.0, "fecha": "2026-12-28", "url": "https://letterboxd.com/elnicxo/film/the-long-walk-2025/"},
+    {"titulo": "The Invite", "anio": 2026, "nota": 4.0, "fecha": "2026-12-27", "url": "https://letterboxd.com/elnicxo/film/the-invite-2026/"},
+    {"titulo": "Boogie Nights", "anio": 1997, "nota": 4.5, "fecha": "2026-12-27", "url": "https://letterboxd.com/elnicxo/film/boogie-nights/"},
+    {"titulo": "The Witches of Eastwick", "anio": 1987, "nota": 4.0, "fecha": "2026-12-25", "url": "https://letterboxd.com/elnicxo/film/the-witches-of-eastwick/"}
+  ]
+}

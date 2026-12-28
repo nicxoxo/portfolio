@@ -35,3 +35,7 @@ El nombre y el subtítulo de la portada están dibujados letra a letra (`ABC`). 
 - **Vivienda en Barcelona:** Sergi Palau Travé y Nicolás Merayo Martos.
 - **Alertas de fallo de discos:** Nicolás Merayo Martos y Sergi Palau Travé. Datos de Backblaze Drive Stats.
 - **Forma y color:** Sergi Palau Travé, Oriol Figueras Ollé, Nicolás Merayo Martos y Miguel Arlindo Correia Salgueiro.
+
+## Películas
+
+La sección lee `peliculas.json`. La tarea `.github/workflows/peliculas.yml` lo actualiza cada día con el RSS público de Letterboxd, y también se puede lanzar a mano desde la pestaña Actions. El usuario y el número de películas se cambian en `scripts/peliculas.py`.
