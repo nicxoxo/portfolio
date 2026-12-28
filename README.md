@@ -19,6 +19,7 @@ Después, abre <http://localhost:8000>.
 | `index.html` | Toda la web: estilos, textos, portada dibujada en canvas y lógica |
 | `informes/*.md` | Informes de los proyectos, que se leen dentro de la web |
 | `informes/img/` | Figuras de los informes |
+| `img/bento.png` | Bento de la ficha de Nori Shop, recortado y pixelado a partir de un render propio |
 | `.nojekyll` | Evita que GitHub Pages procese los `.md` |
 
 La tipografía (IBM Plex Mono) se carga de Google Fonts. `marked` y `KaTeX` se cargan de cdnjs solo al abrir un informe.

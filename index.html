@@ -64,10 +64,13 @@ h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;font-weight:700}
 #list button[aria-pressed=true]{background:var(--sel);color:var(--selink)}
 #det h3{font-size:32px;line-height:1.1;color:var(--hi)}
 #det p{margin-top:12px;max-width:66ch}
-#det pre{margin:22px 0 0;overflow-x:auto;line-height:1.25;color:var(--sel)}
-:root[data-tui=papel] #det pre{color:var(--hi)}
-#det dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;margin-top:22px}dt{color:var(--soft)}
-@media(max-width:640px){.split{grid-template-columns:minmax(0,1fr);height:auto}#det pre{font-size:13px}}
+/* animación de fondo; el texto va sobre celdas opacas, como en una terminal, y abajo queda un hueco libre para verla */
+#det{padding-bottom:210px}#det[data-p=discos]{padding-bottom:318px}#det[data-p=nori]{padding-bottom:290px}#det>:not(canvas,h2){position:relative}#det>h2{z-index:1}
+#det li::before{background:var(--win);padding:0 2px}
+#dcv{position:absolute;inset:0;width:100%;height:100%}
+#det .t{background:var(--win);padding:3px 7px;margin-left:-7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#det dl{display:grid;justify-content:start;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;margin-top:22px}dt{color:var(--soft)}
+@media(max-width:640px){.split{grid-template-columns:minmax(0,1fr);height:auto}#det{padding-bottom:180px}#det[data-p=discos]{padding-bottom:262px}#det[data-p=nori]{padding-bottom:248px}}
 </style>
 <section id="v-proyectos" hidden><div class="split"><div class="win" id="listw" style="padding:0"><h2 data-t="h_pro">proyectos/</h2><div id="list"></div></div><div class="win" id="det" aria-live="polite"></div></div></section>
 
@@ -141,38 +144,26 @@ footer{display:flex;align-items:center;gap:4px 22px;overflow-x:auto;background:v
 
 <script>{
 /* ===== Tus datos: edita solo esto =====
-   Cada proyecto es un objeto de PROJ. Comunes: id (nombre para «abrir» y «leer»), a dibujo; opcionales: u código,
+   Cada proyecto es un objeto de PROJ. Comunes: id (nombre para «abrir» y «leer», y clave de su animación en FONDOS); opcionales: web página en producción, u código,
    i informe original, md informe en Markdown por idioma, p. ej. {ca:'x.md',en:'x-en.md'} (en informes/; si falta un idioma usa el catalán).
-   Por idioma (ca, es, en): k tipo, t título, d resumen, p puntos, f ficha, w palabras del dibujo. */
+   Por idioma (ca, es, en): k tipo, t título, d resumen, p puntos, f ficha. */
 const PROJ=[
-{id:'nori',a:`[ {0} ]──►[ {1} ]──►[ {2} ]`,
- es:{k:'producto',t:'Nori Shop',d:'Plataforma de pedidos para un negocio real de comida para llevar en Mira-sol, Sant Cugat. La desarrollo a medias con otra persona.',p:['Del entorno de pruebas a dejarla lista para producción.','Alcance de funciones, revisión de la auditoría de seguridad, páginas legales, licencia y opciones de reparto.','Decisiones acordadas con el dueño del negocio y mi compañero, con clientes y dinero reales de por medio.'],f:[['Cuándo','2026 – hoy'],['Papel','Codesarrollador']],w:['pedido','local','reparto']},
- ca:{k:'producte',t:'Nori Shop',d:'Plataforma de comandes per a un negoci real de menjar per emportar a Mira-sol, Sant Cugat. La desenvolupo a mitges amb una altra persona.',p:['De l’entorn de proves a deixar-la llesta per a producció.','Abast de funcions, revisió de l’auditoria de seguretat, pàgines legals, llicència i opcions de repartiment.','Decisions acordades amb el propietari del negoci i el meu company, amb clients i diners reals pel mig.'],f:[['Quan','2026 – avui'],['Paper','Codesenvolupador']],w:['comanda','local','repartiment']},
- en:{k:'product',t:'Nori Shop',d:'Ordering platform for a real takeaway business in Mira-sol, Sant Cugat. I build it together with one other developer.',p:['Took it from staging to production readiness.','Feature scope, security audit triage, legal pages, licensing terms and delivery options.','Decisions made with the business owner and my co-developer, with real customers and money involved.'],f:[['When','2026 – present'],['Role','Co-developer']],w:['order','shop','delivery']}},
-{id:'vivienda',md:{ca:'vivienda.md'},u:'github.com/nicxoxo/Bootstrap-Idealista',i:'https://github.com/nicxoxo/Bootstrap-Idealista/blob/main/build/Informe_Bootstrap%20.pdf',a:`{0}
-  │   ▄█▄
-  │  ▄███▄   ▄▄
-  │ ▄██████▄████▄▄
-  │▄████████████████▄▄▄▂▂
-  └────────────────────── {1}`,
- es:{k:'datos',t:'Vivienda en Barcelona',d:'Modelo estadístico del mercado de la vivienda sobre una muestra de 10.106 viviendas.',p:['Contrastamos en R si los precios siguen una log-normal o una gamma, con Lilliefors y bootstrap. Ninguna encaja del todo, pero la log-normal se ajusta mejor.','La lectura que proponemos: Barcelona es una mezcla de log-normales, una por barrio.','El precio por metro cuadrado baja ligeramente cuanto más nuevo es el edificio (r = −0,117).'],f:[['Equipo','En pareja'],['Técnicas','R, bootstrap, log-normal']],w:['viviendas','precio']},
- ca:{k:'dades',t:'Habitatge a Barcelona',d:'Model estadístic del mercat immobiliari sobre una mostra de 10.106 habitatges.',p:['Contrastem en R si els preus segueixen una log-normal o una gamma, amb Lilliefors i bootstrap. Cap de les dues encaixa del tot, però la log-normal s’ajusta millor.','La lectura que proposem: Barcelona és una barreja de log-normals, una per barri.','El preu per metre quadrat baixa lleugerament com més nou és l’edifici (r = −0,117).'],f:[['Equip','En parella'],['Tècniques','R, bootstrap, log-normal']],w:['habitatges','preu']},
- en:{k:'data',t:'Barcelona housing',d:'Statistical model of the housing market on a sample of 10,106 homes.',p:['We tested in R whether prices follow a log-normal or a gamma distribution, using Lilliefors and bootstrap. Neither fits fully, but the log-normal fits better.','The reading we propose: Barcelona is a mixture of log-normals, one per neighbourhood.','Price per square metre drops slightly the newer the building is (r = −0.117).'],f:[['Team','Two people'],['Methods','R, bootstrap, log-normal']],w:['homes','price']}},
-{id:'discos',md:{ca:'discos.md'},u:'github.com/NIU1752648/aprenentatge-backblaze',i:'https://niu1752648.github.io/aprenentatge-backblaze/',a:`{0}
-  │━━━━┓
-  │    ┗━━━━━━┓
-  │           ┗━━━━┓
-  │                ┗━━━━━━━
-  └──────────────────────── {1}`,
- es:{k:'datos',t:'Alertas de fallo de discos',d:'Modelo que decide cuándo avisar de que un disco va a fallar, según lo que cuesta equivocarse.',p:['Equilibra el coste de revisar con el de un fallo sin aviso, y de esa relación salen el umbral y el presupuesto de alertas.','Validamos el orden de riesgo con curvas de supervivencia de Kaplan-Meier.','Al comprobar la calibración vimos que ordena bien, pero sobrestima el riesgo absoluto.'],f:[['Equipo','En pareja'],['Técnicas','Gradient boosting, modelo de costes, Kaplan-Meier, calibración']],w:['supervivencia','tiempo']},
- ca:{k:'dades',t:'Alertes de fallada de discs',d:'Model que decideix quan avisar que un disc fallarà, segons el que costa equivocar-se.',p:['Equilibra el cost de revisar amb el d’una fallada sense avís, i d’aquesta relació surten el llindar i el pressupost d’alertes.','Vam validar l’ordre de risc amb corbes de supervivència de Kaplan-Meier.','En comprovar el calibratge vam veure que ordena bé, però sobreestima el risc absolut.'],f:[['Equip','En parella'],['Tècniques','Gradient boosting, model de costos, Kaplan-Meier, calibratge']],w:['supervivència','temps']},
- en:{k:'data',t:'Drive failure alerts',d:'A model that decides when to warn that a hard drive will fail, based on what each mistake costs.',p:['It weighs the cost of a review against that of an unannounced failure; the alert threshold and budget come from that ratio.','We validated the risk ranking with Kaplan-Meier survival curves.','Checking calibration showed that it ranks well but overestimates absolute risk.'],f:[['Team','Two people'],['Methods','Gradient boosting, cost model, Kaplan-Meier, calibration']],w:['survival','time']}},
-{id:'vision',md:{ca:'vision.md'},u:'github.com/nicxoxo/Knn-Kmeans-Classifier',i:'https://github.com/nicxoxo/Knn-Kmeans-Classifier/blob/main/latex/build/informe_ia.pdf',a:`           ┌──►[ k-NN    ]──► {0}
-[ {2} ]─┤
-           └──►[ k-Means ]──► {1}`,
- es:{k:'datos',t:'Forma y color',d:'Clasificador de imágenes en dos partes, forma y color, para reducir el tiempo de revisión manual de un catálogo.',p:['Extractor de características con escala de grises, división espacial y PCA que conserva el 95 % de la varianza.','El k-NN con distancia coseno alcanzó un 92,01 % de acierto exacto en forma.','Segmentación de píxeles en RGB y HSV, optimizada con el coeficiente de Fisher y máscaras booleanas.'],f:[['Equipo','Cuatro personas'],['Técnicas','k-NN, k-Means, PCA']],w:['forma','color','imagen']},
- ca:{k:'dades',t:'Forma i color',d:'Classificador d’imatges en dues parts, forma i color, per reduir el temps de revisió manual d’un catàleg.',p:['Extractor de característiques amb escala de grisos, divisió espacial i PCA que conserva el 95 % de la variància.','El k-NN amb distància cosinus va arribar a un 92,01 % d’encert exacte en forma.','Segmentació de píxels en RGB i HSV, optimitzada amb el coeficient de Fisher i màscares booleanes.'],f:[['Equip','Quatre persones'],['Tècniques','k-NN, k-Means, PCA']],w:['forma','color','imatge']},
- en:{k:'data',t:'Shape and colour',d:'Image classifier in two parts, shape and colour, to cut the time spent auditing a catalogue by hand.',p:['Feature extractor with greyscale maps, spatial division and PCA keeping 95% of the variance.','k-NN with cosine distance reached 92.01% exact accuracy on shape.','Pixel segmentation in RGB and HSV, tuned with the Fisher coefficient and boolean masks.'],f:[['Team','Four people'],['Methods','k-NN, k-Means, PCA']],w:['shape','colour',' image']}}];
+{id:'nori',web:'norishop.es',
+ es:{k:'producto',t:'Nori Shop',d:'Plataforma de pedidos para un negocio real de comida para llevar en Mira-sol, Sant Cugat. La desarrollo a medias con otra persona.',p:['Del entorno de pruebas a dejarla lista para producción.','Alcance de funciones, revisión de la auditoría de seguridad, páginas legales, licencia y opciones de reparto.','Decisiones acordadas con el dueño del negocio y mi compañero, con clientes y dinero reales de por medio.'],f:[['Cuándo','2026 – hoy'],['Papel','Codesarrollador']]},
+ ca:{k:'producte',t:'Nori Shop',d:'Plataforma de comandes per a un negoci real de menjar per emportar a Mira-sol, Sant Cugat. La desenvolupo a mitges amb una altra persona.',p:['De l’entorn de proves a deixar-la llesta per a producció.','Abast de funcions, revisió de l’auditoria de seguretat, pàgines legals, llicència i opcions de repartiment.','Decisions acordades amb el propietari del negoci i el meu company, amb clients i diners reals pel mig.'],f:[['Quan','2026 – avui'],['Paper','Codesenvolupador']]},
+ en:{k:'product',t:'Nori Shop',d:'Ordering platform for a real takeaway business in Mira-sol, Sant Cugat. I build it together with one other developer.',p:['Took it from staging to production readiness.','Feature scope, security audit triage, legal pages, licensing terms and delivery options.','Decisions made with the business owner and my co-developer, with real customers and money involved.'],f:[['When','2026 – present'],['Role','Co-developer']]}},
+{id:'vivienda',md:{ca:'vivienda.md'},u:'github.com/nicxoxo/Bootstrap-Idealista',i:'https://github.com/nicxoxo/Bootstrap-Idealista/blob/main/build/Informe_Bootstrap%20.pdf',
+ es:{k:'datos',t:'Vivienda en Barcelona',d:'Modelo estadístico del mercado de la vivienda sobre una muestra de 10.106 viviendas.',p:['Contrastamos en R si los precios siguen una log-normal o una gamma, con Lilliefors y bootstrap. Ninguna encaja del todo, pero la log-normal se ajusta mejor.','La lectura que proponemos: Barcelona es una mezcla de log-normales, una por barrio.','El precio por metro cuadrado baja ligeramente cuanto más nuevo es el edificio (r = −0,117).'],f:[['Equipo','En pareja'],['Técnicas','R, bootstrap, log-normal']]},
+ ca:{k:'dades',t:'Habitatge a Barcelona',d:'Model estadístic del mercat immobiliari sobre una mostra de 10.106 habitatges.',p:['Contrastem en R si els preus segueixen una log-normal o una gamma, amb Lilliefors i bootstrap. Cap de les dues encaixa del tot, però la log-normal s’ajusta millor.','La lectura que proposem: Barcelona és una barreja de log-normals, una per barri.','El preu per metre quadrat baixa lleugerament com més nou és l’edifici (r = −0,117).'],f:[['Equip','En parella'],['Tècniques','R, bootstrap, log-normal']]},
+ en:{k:'data',t:'Barcelona housing',d:'Statistical model of the housing market on a sample of 10,106 homes.',p:['We tested in R whether prices follow a log-normal or a gamma distribution, using Lilliefors and bootstrap. Neither fits fully, but the log-normal fits better.','The reading we propose: Barcelona is a mixture of log-normals, one per neighbourhood.','Price per square metre drops slightly the newer the building is (r = −0.117).'],f:[['Team','Two people'],['Methods','R, bootstrap, log-normal']]}},
+{id:'discos',md:{ca:'discos.md'},u:'github.com/NIU1752648/aprenentatge-backblaze',i:'https://niu1752648.github.io/aprenentatge-backblaze/',
+ es:{k:'datos',t:'Alertas de fallo de discos',d:'Modelo que decide cuándo avisar de que un disco va a fallar, según lo que cuesta equivocarse.',p:['Equilibra el coste de revisar con el de un fallo sin aviso, y de esa relación salen el umbral y el presupuesto de alertas.','Validamos el orden de riesgo con curvas de supervivencia de Kaplan-Meier.','Al comprobar la calibración vimos que ordena bien, pero sobrestima el riesgo absoluto.'],f:[['Equipo','En pareja'],['Técnicas','Gradient boosting, modelo de costes, Kaplan-Meier, calibración']]},
+ ca:{k:'dades',t:'Alertes de fallada de discs',d:'Model que decideix quan avisar que un disc fallarà, segons el que costa equivocar-se.',p:['Equilibra el cost de revisar amb el d’una fallada sense avís, i d’aquesta relació surten el llindar i el pressupost d’alertes.','Vam validar l’ordre de risc amb corbes de supervivència de Kaplan-Meier.','En comprovar el calibratge vam veure que ordena bé, però sobreestima el risc absolut.'],f:[['Equip','En parella'],['Tècniques','Gradient boosting, model de costos, Kaplan-Meier, calibratge']]},
+ en:{k:'data',t:'Drive failure alerts',d:'A model that decides when to warn that a hard drive will fail, based on what each mistake costs.',p:['It weighs the cost of a review against that of an unannounced failure; the alert threshold and budget come from that ratio.','We validated the risk ranking with Kaplan-Meier survival curves.','Checking calibration showed that it ranks well but overestimates absolute risk.'],f:[['Team','Two people'],['Methods','Gradient boosting, cost model, Kaplan-Meier, calibration']]}},
+{id:'vision',md:{ca:'vision.md'},u:'github.com/nicxoxo/Knn-Kmeans-Classifier',i:'https://github.com/nicxoxo/Knn-Kmeans-Classifier/blob/main/latex/build/informe_ia.pdf',
+ es:{k:'datos',t:'Forma y color',d:'Clasificador de imágenes en dos partes, forma y color, para reducir el tiempo de revisión manual de un catálogo.',p:['Extractor de características con escala de grises, división espacial y PCA que conserva el 95 % de la varianza.','El k-NN con distancia coseno alcanzó un 92,01 % de acierto exacto en forma.','Segmentación de píxeles en RGB y HSV, optimizada con el coeficiente de Fisher y máscaras booleanas.'],f:[['Equipo','Cuatro personas'],['Técnicas','k-NN, k-Means, PCA']]},
+ ca:{k:'dades',t:'Forma i color',d:'Classificador d’imatges en dues parts, forma i color, per reduir el temps de revisió manual d’un catàleg.',p:['Extractor de característiques amb escala de grisos, divisió espacial i PCA que conserva el 95 % de la variància.','El k-NN amb distància cosinus va arribar a un 92,01 % d’encert exacte en forma.','Segmentació de píxels en RGB i HSV, optimitzada amb el coeficient de Fisher i màscares booleanes.'],f:[['Equip','Quatre persones'],['Tècniques','k-NN, k-Means, PCA']]},
+ en:{k:'data',t:'Shape and colour',d:'Image classifier in two parts, shape and colour, to cut the time spent auditing a catalogue by hand.',p:['Feature extractor with greyscale maps, spatial division and PCA keeping 95% of the variance.','k-NN with cosine distance reached 92.01% exact accuracy on shape.','Pixel segmentation in RGB and HSV, tuned with the Fisher coefficient and boolean masks.'],f:[['Team','Four people'],['Methods','k-NN, k-Means, PCA']]}}];
 const JOBS={
 es:[['Sept 2027 – ene 2028','Erasmus+','University of Groningen','Estancia prevista de un semestre.'],['2026 – hoy','Codesarrollador','Nori Shop','Plataforma de pedidos para un negocio real de comida para llevar.'],['Hasta junio de 2028 (previsto)','Grado en Matemática Computacional y Analítica de Datos','Universitat Autònoma de Barcelona','Segundo curso completado.']],
 ca:[['Set. 2027 – gen. 2028','Erasmus+','University of Groningen','Estada prevista d’un semestre.'],['2026 – avui','Codesenvolupador','Nori Shop','Plataforma de comandes per a un negoci real de menjar per emportar.'],['Fins al juny de 2028 (previst)','Grau en Matemàtica Computacional i Analítica de Dades','Universitat Autònoma de Barcelona','Segon curs completat.']],
@@ -245,7 +236,7 @@ Tab completes and ↑ brings back what you typed.`}};
 /* ===== Fin de los datos ===== */
 
 const $=i=>document.getElementById(i),V=['inicio','proyectos','trayectoria','habilidades','contacto'],T=['turbo','noche','papel'];
-const root=document.documentElement;const inp=$('in');let lang='es',baked=null,doc=null,cur='inicio',sel=0,col={},theme='turbo';
+const root=document.documentElement;const inp=$('in');let lang='es',dtick=0,dt0=0,baked=null,doc=null,cur='inicio',sel=0,col={},theme='turbo';
 
 const tr=k=>TX[lang][k],mdf=p=>p.md[lang]||p.md.ca;
 function build(){root.lang=lang;baked=null;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));
@@ -260,9 +251,9 @@ $('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 $('lang').addEventListener('keydown',e=>{e.stopPropagation();const B=[...$('lang').querySelectorAll('button')],n=B.indexOf(document.activeElement),d=['ArrowDown','j'].includes(e.key)?1:['ArrowUp','k'].includes(e.key)?-1:0;
  if(d){e.preventDefault();B[(n+d+3)%3].focus()}else if('123'.includes(e.key)){e.preventDefault();B[e.key-1].click()}});
 
-function pick(i){sel=(i+PROJ.length)%PROJ.length;const q=PROJ[sel],p={...q,...q[lang]},art=q.a.replace(/\{(\d)\}/g,(_,n)=>p.w[n]);
+function pick(i){sel=(i+PROJ.length)%PROJ.length;const q=PROJ[sel],p={...q,...q[lang]},c=x=>`<span class="t">${x}</span>`;
  [...$('list').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===sel));
- $('det').innerHTML=`<h2>${p.id}/README</h2><h3>${p.t}</h3><p>${p.d}</p>${p.md?`<a class="btn read" href="#informe-${p.id}">${tr('leer')}</a>`:''}<pre aria-hidden="true">${art}</pre><ul>${p.p.map(x=>`<li>${x}</li>`).join('')}</ul><dl>${p.f.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}${p.u?`<dt>${tr('codigo')}</dt><dd><a href="https://${p.u}">${p.u}</a></dd><dt>${tr('orig')}</dt><dd><a href="${p.i}">${tr('infor')}</a></dd>`:''}</dl>`}
+ $('det').dataset.p=p.id;$('det').innerHTML=`<canvas id="dcv" aria-hidden="true"></canvas><h2>${p.id}/README</h2><h3>${c(p.t)}</h3><p>${c(p.d)}</p>${p.md?`<a class="btn read" href="#informe-${p.id}">${tr('leer')}</a>`:''}<ul>${p.p.map(x=>`<li>${c(x)}</li>`).join('')}</ul><dl>${p.f.map(x=>`<dt>${c(x[0])}</dt><dd>${c(x[1])}</dd>`).join('')}${p.web?`<dt>${c('Web')}</dt><dd>${c(`<a href="https://${p.web}">${p.web}</a>`)}</dd>`:''}${p.u?`<dt>${c(tr('codigo'))}</dt><dd>${c(`<a href="https://${p.u}">${p.u}</a>`)}</dd><dt>${c(tr('orig'))}</dt><dd>${c(`<a href="${p.i}">${tr('infor')}</a>`)}</dd>`:''}</dl>`;dt0=dtick;fondo()}
 function show(){const h=location.hash.slice(1),d=h.startsWith('informe-')&&PROJ.find(p=>p.md&&p.id===h.slice(8));cur=d?'proyectos':V.includes(h)?h:'inicio';doc=d||null;
  V.forEach(v=>$('v-'+v).hidden=v!==cur||!!d);$('v-informe').hidden=!d;$('pct').hidden=!d;if(d){pick(PROJ.indexOf(d));read(d)}
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+cur){a.setAttribute('aria-current','page');a.parentNode.scrollLeft=a.offsetLeft-60}else a.removeAttribute('aria-current')});
@@ -271,7 +262,7 @@ function go(v){if(location.hash==='#'+v)show();else location.hash=v}
 function say(t,x){$('outt').textContent=t;$('outp').textContent=x;$('out').hidden=false}
 function close(){$('out').hidden=true}
 function setTheme(t){theme=t;root.dataset.tui=t;try{localStorage.setItem('tui',t)}catch{}
- const c=getComputedStyle(root);for(const k of['ink','sky','sun','grass','blade','wall','cloth','aqua','lead','stone','bronze','globe','pool'])col[k]=c.getPropertyValue('--'+k).trim();baked=null;tiles();paint()}
+ const c=getComputedStyle(root);for(const k of['win','hi','red','roof','soft','ink','sky','sun','grass','blade','wall','cloth','aqua','lead','stone','bronze','globe','pool'])col[k]=c.getPropertyValue('--'+k).trim();baked=null;tiles();paint();fondo()}
 /* Azulejos: patrón propio al estilo de Talavera, dibujado en pequeño y ampliado para que se vea el píxel */
 const GLAZE={turbo:['#2d5cc0','#f3f5ff','#8db0ee','#122a7c','#f4bd35','#5b9a4e','#c98a1c'],noche:['#4b2b63','#f0dbe6','#a884ae','#22102e','#e9a274','#6d9079','#a8603f'],papel:['#f4f1e6','#dbe8f8','#6f9dda','#204a9c','#efb733','#5b9a4e','#c98a1c']};
 function tiles(){const[ground,leafc,shade,line,gold,green,ochre]=GLAZE[theme],mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.lineJoin=x.lineCap='round';f(x);return`url(${c.toDataURL()})`};
@@ -562,6 +553,81 @@ function paint(){if(!W||!H)return;baked??=bake();const{A,w:wa,B,F,N,o,y:ay,Q}=ba
  for(let i=0;i<7;i++){const x=[-44,-27,8,14,22,-4,2][i]*e.S*e.d,y=[-94,-58,-46,-20,-36,-24,-12][i]*e.S;fall(e.x,x,e.y+y,e.y+y+26*e.S,.72,.55,3)}
  foam(e.x-(e.d>0?16:44)*e.S,e.x+(e.d>0?44:16)*e.S,e.y+9*e.S,5,7);img(N);
  g.globalAlpha=1}
+/* Fondos animados de las fichas: (ancho, alto, segundos desde que se abrió). Un proyecto sin entrada se queda con el fondo liso */
+const BENTO=new Image();BENTO.onload=()=>fondo();BENTO.src='img/bento.png';
+const FIJOS=['nori'];
+const ROPA={camiseta:['..xxxx.xxxx..','.xxxxxxxxxxx.','xxxxxxxxxxxxx','xxxxxxxxxxxxx','xx.xxxxxxx.xx','...xxxxxxx...','...xxxxxxx...','...xxxxxxx...','...xxxxxxx...','...xxxxxxx...','...xxxxxxx...','...xxxxxxx...'],pantalon:['..xxxxxxxxx..','..xxxxxxxxx..','..xxxxxxxxx..','..xxxxxxxxx..','..xxxx.xxxx..','..xxxx.xxxx..','..xxxx.xxxx..','..xxxx.xxxx..','..xxxx.xxxx..','..xxxx.xxxx..','..xxxx.xxxx..','..xxxx.xxxx..'],vestido:['....x...x....','....x...x....','....xxxxx....','....xxxxx....','....xxxxx....','.....xxx.....','....xxxxx....','...xxxxxxx...','..xxxxxxxxx..','..xxxxxxxxx..','.xxxxxxxxxxx.','.xxxxxxxxxxx.'],bota:['....xxxxx....','....xxxxx....','....xxxxx....','....xxxxx....','....xxxxx....','....xxxxx....','....xxxxxx...','....xxxxxxxx.','....xxxxxxxxx','....xxxxxxxxx','....xxxxxxxxx','....xx...xxxx']};
+const mez=(c,v)=>`rgb(${c.map(k=>Math.max(0,Math.min(255,Math.round(v<=1?k*v:k+(255-k)*(v-1)))))})`,pin=(x,y,c)=>{const i=Math.round(x/2.5),j=Math.round(y/2.5),X=Math.round(i*2.5),Y=Math.round(j*2.5);g.globalAlpha=1;g.fillStyle=c;g.fillRect(X,Y,Math.round((i+1)*2.5)-X,Math.round((j+1)*2.5)-Y)};
+const bola2=(x,y,r,c)=>{for(let j=-r;j<=r;j+=2.5)for(let i=-r;i<=r;i+=2.5)if(i*i+j*j<=r*r)pin(x+i,y+j,mez(c,1-(i+j)/r*.13))};
+/* partes fijas del disco duro: se dibujan una vez por tamaño */
+let hd0=null;
+function hdd(w,h){const key=w+'x'+h;if(hd0?.key===key)return hd0;const Z=2.5,A=Math.min(w-30,418),B=A/1.44,x=w-A-15,y=h-B-15,R=B*.445,cx=x+A*.6,cy=y+B*.5,ax=x+A*.215,ay=y+B*.385,L=B*.507,d=Math.min(devicePixelRatio||1,2),old=g;
+ const lay=()=>{const c=document.createElement('canvas');c.width=Math.round(w*d);c.height=Math.round(h*d);g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return c},D=Math.hypot(cx-ax,cy-ay),ac=Math.atan2(cy-ay,cx-ax),ang=q=>ac+Math.acos(Math.max(-1,Math.min(1,(D*D+L*L-q*q)/(2*D*L))));
+ const caja=(X,Y,a,b,c,e,q)=>{const m=Math.min(X-a,Y-b,c-X,e-Y);if(m<0)return-1;const i=Math.max(0,q-(X-a),q-(c-X)),j=Math.max(0,q-(Y-b),q-(e-Y));return i&&j&&Math.hypot(i,j)>q?-1:m};
+ const tornillo=(X,Y,r)=>{bola2(X,Y,r+2.5,[24,27,36]);bola2(X,Y,r,[176,180,190]);pin(X,Y,'#4a4e5a');pin(X-2.5,Y,'#4a4e5a');pin(X+2.5,Y,'#4a4e5a');pin(X,Y-2.5,'#4a4e5a');pin(X,Y+2.5,'#4a4e5a')};
+ const base=lay();px(x+7,y+8,A,B,dark,.4);
+ for(let Y=y;Y<y+B;Y+=Z)for(let X=x;X<x+A;X+=Z){const m=caja(X,Y,x,y,x+A*.965,y+B,13);const r=Math.hypot(X-cx,Y-cy),n=(rnd(Math.round(X),Math.round(Y))-.5)*.05;
+  if(m<0){if(X>x+A*.955&&Y>y+B*.09&&Y<y+B*.91)pin(X,Y,mez(X>x+A*.985?[88,108,124]:[60,76,92],1+n+(Math.floor(Y/7)%2?.12:0)));continue}
+  let c=[44,49,62],v=1+n;if(m<3)v+=X<x+A/2||Y<y+B/2?.42:.05;else if(m<7)v-=.18;else{const pz=caja(X,Y,x+A*.035,y+B*.05,x+A*.93,y+B*.95,16);if(pz>=0){c=[29,32,42];if(pz<3)v-=.35}if(r<R+11){c=[20,22,30];if(r>R+7.5)v+=X+Y>cx+cy?.9:.1}}
+  if(r<R){const a=Math.atan2(Y-cy,X-cx),dg=((X-cx)+(Y-cy))/R;c=[190,194,203];v=.9-.1*dg+.17*Math.max(0,Math.cos(2*(a+.95)))**5+.07*Math.max(0,Math.cos(2*(a-.35)))**9+n*.5;v=Math.floor(v*22+((Math.round(X/Z)+Math.round(Y/Z))%2?.7:.3))/22;if(r>R-3)v+=dg<0?.35:-.3;else if(r>R-6)v-=.1;
+   if(r<R*.42){c=[208,211,219];v=.98-.12*(((X-cx)+(Y-cy))/(R*.42));if(r>R*.42-3)v-=.24;else if(r<R*.17&&r>R*.17-3)v-=.2}}
+  pin(X,Y,mez(c,v))}
+ /* electrónica flexible y filtro, abajo a la izquierda */
+ for(let Y=y+B*.6;Y<y+B*.89;Y+=Z)for(let X=x+A*.045;X<x+A*.185;X+=Z){const m=caja(X,Y,x+A*.045,y+B*.6,x+A*.185,y+B*.89,7);if(m<0)continue;const i=Math.round((X-x)/Z),j=Math.round((Y-y)/Z);pin(X,Y,mez([222,146,48],m<3?.72:(i+j*2)%9===0?.84:1))}
+ px(x+A*.066,y+B*.67,A*.056,B*.1,'#15171f');px(x+A*.066,y+B*.67,A*.056,3,'#596073');for(let i=0;i<5;i++)px(x+A*.066+i*5,y+B*.785,2.5,5,'#f3e3b0');px(x+A*.135,y+B*.72,A*.036,B*.12,'#eef0f4');for(let i=0;i<4;i++)px(x+A*.141,y+B*(.74+i*.024),A*(i%2?.016:.024),2.5,'#555b6a');
+ for(let i=0;i<=24;i++){const u=i/24,X=x+A*(.11+.02*Math.sin(u*3))+u*(ax-x-A*.11)*.9,Y=y+B*.6+(ay+16-y-B*.6)*u;for(let k=0;k<3;k++)pin(X+k*2.5,Y,k===1?'#f0b45a':'#b8701f')}
+ bola2(x+A*.335,y+B*.885,11,[186,190,198]);px(x+A*.315,y+B*.845,A*.05,B*.06,'#d98c34');bola2(x+A*.345,y+B*.9,4,[90,94,106]);
+ for(let i=0;i<7;i++)px(x+A*.95,y+B*(.2+i*.09),6,5,'#e0bd58');
+ for(const[a,b]of[[.045,.065],[.92,.065],[.045,.935],[.92,.935],[.42,.045],[.42,.955]])tornillo(x+A*a,y+B*b,5);
+ /* imán de la bobina: va por encima del brazo */
+ const tapa=lay(),k=B/290;for(let Y=ay-72*k;Y<ay+72*k;Y+=Z)for(let X=ax-80*k;X<ax+60*k;X+=Z){const i=(X-ax)/k,j=(Y-ay)/k,q=Math.hypot(i,j),a=((Math.atan2(j,i)+6.2832)%6.2832);if(q<29||q>68||a<2.75||a>5.0)continue;const e=Math.min(q-29,68-q,(a-2.75)*q,(5.0-a)*q);let v=.86-.0045*(i+j)*.9+.1*Math.max(0,Math.sin(q*.16+a*2));if(e<2.6)v=i+j<-52?1.25:.55;pin(X,Y,mez([158,163,174],v))}
+ for(const a of[2.98,4.77])tornillo(ax+Math.cos(a)*50*k,ay+Math.sin(a)*50*k,5);
+ g=old;return hd0={key,x,y,A,B,cx,cy,R,ax,ay,L,base,tapa,a0:ang(R*.5),a1:ang(R*.95)}}
+const FONDOS={
+ /* render propio de un bento, recortado, pixelado y fijo: img/bento.png */
+ nori(w,h){if(!BENTO.naturalWidth)return;const z=w<500?3:4,a=BENTO.naturalWidth*z,b=BENTO.naturalHeight*z;g.globalAlpha=1;g.imageSmoothingEnabled=false;g.drawImage(BENTO,Math.round(w<500?(w-a)/2:w-a-24),h-b-20,a,b)},
+ /* bootstrap: cada remuestreo cambia la altura de los edificios, que son el histograma de una mezcla de tres barrios */
+ vivienda(w,h,t){const n=Math.max(12,Math.floor(w/30)),b=w/n,top=Math.min(h*.45,255),base=h-20,P=2.6,s=Math.floor(t/P),u=Math.min(1,(t%P)/.9),e=u*u*(3-2*u),ln=(x,m,d,a)=>a/x*Math.exp(-((Math.log(x)-Math.log(m))**2)/(2*d*d)),D=x=>ln(x,.2,.3,.16)+ln(x,.42,.17,.15)+ln(x,.7,.12,.09),mx=1.02,H=(i,k)=>Math.max(5,Math.min(1,D((i+.5)/n+.03)/mx*(.72+.56*rnd(i*3+1,k+2)))*top);
+  let sum=0;for(let j=0;j<n;j++)sum+=D((j+.5)/n+.03);
+  for(let i=0;i<w;i+=26)for(let j=0;j<h;j+=26)px(i,j,2,2,'soft',.22);
+  const tono=['wall','stone','bronze','cloth','lead'];
+  for(let i=0;i<n;i++){const a=H(i,s-1)+(H(i,s)-H(i,s-1))*e,y=base-a,x=i*b;px(x+1,y,b-3,a,tono[Math.floor(rnd(i,9)*5)]);px(x+b*.68,y,b*.32-2,a,dark,.22);px(x-1,y-4,b+1,4,'cloth');if(rnd(i,4)>.6)px(x+b*.4,y-16,2,12,'soft');for(let v=y+9;v<base-8;v+=15)for(let z=0;z<2;z++)px(x+5+z*b*.4,v,b*.2,8,rnd(i*2+z,Math.round((base-v)/15)+s)>.55?'sun':dark,rnd(i*2+z,Math.round((base-v)/15)+s)>.55?.95:.5)
+  }
+  for(let k=0;k<34;k++){const q=(t*.42+rnd(k,1))%1,c=Math.floor(t*.42+rnd(k,1));let i=0,z=rnd(k+c*7,5)*sum;for(let j=0;j<n;j++){z-=D((j+.5)/n+.03);if(z<=0){i=j;break}}const y=q*q*(base-H(i,s));px(i*b+b*.4,y,6,6,'hi',.9);px(i*b+b*.4+1,y-12,3,9,'hi',.35)}
+  for(let x=0;x<w;x+=5)px(x,base-Math.min(1,D(x/w+.03)/mx)*top-3,5.2,4,'red');px(0,base,w,20,'pool');px(0,base,w,3,'cloth');for(let i=0;i<n;i+=2)px(i*b,base+3,2,6,'cloth',.7)},
+ /* disco duro abierto: el brazo busca pistas, aparecen sectores malos, salta la alerta y se cambian antes de fallar */
+ discos(w,h,t){const o=hdd(w,h),{x,y,A,B,cx,cy,R,ax,ay,L}=o,C=12,u=(t%C)/C,cam=Math.floor(t/C),al=u>.6&&u<.84,bl=Math.sin(t*11)>-.2,rot=t*2.1,Z=2.5;
+  for(let i=0;i<w;i+=40)px(i,0,1,h,'soft',.12);g.globalAlpha=1;g.drawImage(o.base,0,0,w,h);
+  /* sectores malos: trozos cortos de pista que giran con el plato */
+  for(let k=0;k<20;k++){if(u<k*.029||u>.97)continue;const r0=R*(.5+.44*rnd(k,cam+1)),a0=rnd(cam+3,k)*6.283+rot,da=.09+.12*rnd(k,7),ok=u>=.84+k*.004;for(let q=0;q<7;q+=Z)for(let a=0;a<da;a+=Z/r0*.9){const X=cx+Math.cos(a0+a)*(r0+q),Y=cy+Math.sin(a0+a)*(r0+q);pin(X,Y,ok?'#3fae62':al&&bl?'#ffd23c':'#d8232a')}}
+  /* buje con tornillos: es lo que delata el giro */
+  for(let k=0;k<6;k++){const a=rot+k*1.0472;bola2(cx+Math.cos(a)*R*.27,cy+Math.sin(a)*R*.27,R*.036,[70,74,86])}bola2(cx+Math.cos(rot+.5)*R*.36,cy+Math.sin(rot+.5)*R*.36,R*.028,[120,124,136]);
+  bola2(cx,cy,R*.1,[172,176,186]);for(let k=0;k<6;k++){const a=rot+k*1.0472;pin(cx+Math.cos(a)*R*.045,cy+Math.sin(a)*R*.045,'#3a3e4a')}pin(cx,cy,'#3a3e4a');
+  /* brazo: salta de pista en pista */
+  const T=t*1.25,n=Math.floor(T),f=Math.min(1,(T-n)*4.5),e=f*f*(3-2*f),ob=m=>o.a0+(o.a1-o.a0)*rnd(m,13),an=ob(n-1)+(ob(n)-ob(n-1))*e+(f>=1?Math.sin(t*31)*.0025:0),c=Math.cos(an),si=Math.sin(an),S=L/152;
+  const brazo=(ox,oy,sombra)=>{for(let b=-32*S;b<32*S;b+=1.6)for(let a=-54*S;a<L+6*S;a+=1.6){const U=a/S,v=b/S,V=Math.abs(v);let k=null,q=0;
+    if(U<-12){const m=12+(-U-12)*.42;if(V<m&&U>-52){const d=Math.min(m-V,U+52);k=d<8?[196,112,48]:[52,56,68];q=d<8&&(d%3<1)?-.2:0}}
+    else if(U<104){const m=27-(U+12)*.186;if(V<m&&!(U>36&&U<80&&V<m-5.5)&&!(U>84&&U<93&&V<2)){k=[186,190,200];q=v<-m+2?.22:v>m-2.4?-.3:-.02*v/2}}
+    else if(U<143){const m=5.6-(U-104)*.07;if(V<m){k=[222,214,190];q=v>m-1.4?-.25:0}}else if(V<5.4){k=[38,41,52];q=v<-2?.25:0}
+    if(!k)continue;const X=ax+a*c-b*si+ox,Y=ay+a*si+b*c+oy;if(sombra)px(Math.round(X/2)*2,Math.round(Y/2)*2,2.1,2.1,dark,.34);else pin(X,Y,mez(k,1+q))}};
+  g.globalAlpha=1;brazo(4,6,1);brazo(0,0,0);for(const[z,k]of[[22,150],[18,205],[14.5,120],[11,214],[6.5,96],[3,190]])bola2(ax,ay,z*S,[k,k+3,k+10]);
+  g.globalAlpha=1;g.drawImage(o.tapa,0,0,w,h);
+  /* testigo de la carcasa */
+  const lc=al?(bl?'#ff3b30':'#5b1512'):u>=.84?'#4fd07a':Math.sin(t*17)>0?'#4fd07a':'#1f5a35';px(x+A*.885,y+B*.9,7.5,5,lc);
+  /* barra de riesgo con su umbral */
+  const rk=u<.84?Math.min(1,u/.74):Math.max(0,1-(u-.84)*9),bw=Math.min(210,x-52);if(bw>90){const bx=24,by=h-52;px(bx-3,by-3,bw+6,22,'soft');px(bx,by,bw,16,'win');for(let i=0;i<bw*rk-6;i+=9)px(bx+i,by+2,7,12,i>bw*.78?'red':'sun');px(bx+bw*.79,by-9,3,34,'ink');if(al&&bl){const q=bx+bw*.79;px(q-17,by-52,36,34,'red');px(q-1.5,by-46,5,14,'cloth');px(q-1.5,by-28,5,5,'cloth')}}
+  else if(al&&bl){const q=x+A-40,v=y+14;px(q,v,30,30,'red');px(q+13,v+5,5,12,'cloth');px(q+13,v+20,5,5,'cloth')}},
+ /* k-means: los puntos van a su centroide y los píxeles de cada prenda pasan de ruido a su color */
+ vision(w,h,t){const C=9,u=(t%C)/C,c=Math.floor(t/C),K=['red','sun','aqua','blade'],e=Math.min(1,Math.max(0,(u-.1)/.5)),E=e*e*(3-2*e),G=K.map((_,k)=>[w*(.14+.24*k+.08*rnd(k,c)),h*(.12+.42*rnd(k+3,c+1))]);
+  for(let i=0;i<150;i++){const X=rnd(i,c+11)*w,Y=rnd(c+17,i)*h*.7;let k=0,m=1e9;G.forEach(([a,b],q)=>{const d=(a-X)**2+(b-Y)**2;if(d<m){m=d;k=q}});const v=E*.72;px(X+(G[k][0]-X)*v+Math.sin(t*2+i)*2,Y+(G[k][1]-Y)*v,6,6,u<.1+rnd(i,3)*.18?'soft':K[k],.8)}
+  G.forEach(([a,b],k)=>{px(a-11,b-2,24,5,'ink');px(a-2,b-11,5,24,'ink');px(a-8,b-.5,18,2,K[k])});
+  const N=Object.values(ROPA),n=Math.min(N.length,Math.floor((w-20)/122)),z=n<3?9:Math.min(10,(w-30)/n/15.5),st=(w-20)/n,y=h-z*12-30,f=Math.min(n-1,Math.floor(u*n*1.02));
+  for(let k=0;k<n;k++){const x=10+st*k+(st-13*z)/2,g0=Math.max(0,Math.min(1,(u*n-k)/.8));px(x-12,y-14,13*z+24,12*z+28,'win',.85);N[(k+c)%N.length].forEach((r,j)=>[...r].forEach((q,i)=>{if(q!=='x'){if(rnd(i+Math.floor(t*4),j+k)>.93&&g0<1)px(x+i*z,y+j*z,z-1,z-1,'soft',.35);return}const ok=rnd(i+k*13,j)<g0,co=ok?K[(k+c)%4]:['soft','lead','stone','bronze','cloth'][Math.floor(rnd(i+Math.floor(t*4+j),j+k)*5)];px(x+i*z,y+j*z,z-1,z-1,co);if(ok&&(i>8||rnd(i,j)>.8))px(x+i*z,y+j*z,z-1,z-1,dark,.18)}));
+   const on=k===f,a=x-12,b=y-14,A=13*z+24,B=12*z+28;for(const[p,q]of[[a,b],[a+A,b],[a,b+B],[a+A,b+B]]){const o=on?20:10;px(p===a?p:p-o,q===b?q:q-3,o,3,on?'hi':'soft');px(p===a?p:p-3,q===b?q:q-o,3,o,on?'hi':'soft')}if(on)px(a+4,b+B*((u*n-k)%1),A-8,3,'hi',.9)}}};
+function fondo(){const c=$('dcv'),f=FONDOS[PROJ[sel].id];if(!c||!f||!col.win)return;const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w||!h)return;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ const old=g;g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);f(w,h,still?5:dtick-dt0+1);g.globalAlpha=1;g=old}
+const rd=new ResizeObserver(()=>fondo());rd.observe($('det'));
+if(!still)setInterval(()=>{if(cur==='proyectos'&&!doc&&!document.hidden&&!FIJOS.includes(PROJ[sel].id)){dtick+=.066;fondo()}},66);
 const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;if(!W)return;cv.width=W*d;cv.height=H*d;baked=null;g=main2d;g.setTransform(d,0,0,d,0,0);paint()});
 
 let saved,sl;try{saved=localStorage.getItem('tui');sl=localStorage.getItem('idioma')}catch{}
