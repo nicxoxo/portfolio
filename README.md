@@ -35,4 +35,5 @@ El nombre y el subtítulo de la portada están dibujados letra a letra (`ABC`). 
 
 - **Vivienda en Barcelona:** Sergi Palau Travé y Nicolás Merayo Martos.
 - **Alertas de fallo de discos:** Nicolás Merayo Martos y Sergi Palau Travé. Datos de Backblaze Drive Stats.
+- **Red neuronal en paralelo:** Sergi Palau Travé y Nicolás Merayo Martos. Los dígitos de la animación son de [Optical Recognition of Handwritten Digits](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) (UCI, CC BY 4.0).
 - **Forma y color:** Sergi Palau Travé, Oriol Figueras Ollé, Nicolás Merayo Martos y Miguel Arlindo Correia Salgueiro.
